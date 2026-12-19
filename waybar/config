@@ -4,7 +4,7 @@
         "reload_style_on_change": true,
         "modules-left": ["custom/notification","clock","custom/pacman","tray"],
         "modules-center": ["hyprland/workspaces"],
-        "modules-right": ["group/media-player","group/expand","custom/dim","network","battery"],
+        "modules-right": ["group/media-player","group/expand","custom/dim","network","battery","custom/power"],
 
 
         "hyprland/workspaces": {
@@ -45,6 +45,11 @@
             "interval": 30,
             "signal": 9
         },
+        "custom/power": {
+            "format": "⏻",
+            "tooltip": false,
+            "on-click": "~/.config/waybar/scripts/power-menu.sh"
+        },
         "network": {
             "format-wifi": "",
             "format-ethernet":"",
@@ -59,7 +64,7 @@
             "interval": 30,   
             "exec": "checkupdates | wc -l",
             "exec-if": "exit 0",
-            "on-click": "kitty sh -c 'yay -Syu; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
+            "on-click": "kitty sh -c 'yay -Syu --noconfirm; echo Done - Press enter to exit; read'; pkill -SIGRTMIN+8 waybar",
             "signal": 8,
             "tooltip": false,
         },
