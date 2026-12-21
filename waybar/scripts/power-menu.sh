@@ -6,10 +6,16 @@ THEME="$HOME/.config/rofi/morgruv-dark.rasi"
 FONT="JetBrainsMono Nerd Font Medium 13"
 ICONS="$HOME/.config/waybar/assets/power-icons"
 
+# Vim keys: j/k move, g/G first/last, l or Enter select, h/q/Esc cancel.
+# The filter entry is hidden so bare letters can be keybindings instead of typing.
 rofi_menu() { # $1 = prompt, $2 = number of rows
   rofi -dmenu -i -no-custom -show-icons \
+    -kb-row-down "j,Down,Control+n" -kb-row-up "k,Up,Control+p" \
+    -kb-row-first "g,Home" -kb-row-last "Shift+g,End" \
+    -kb-accept-entry "l,Return,KP_Enter,Control+j,Control+m" \
+    -kb-cancel "h,q,Escape,Control+bracketleft" \
     -theme "$THEME" -font "$FONT" -p "$1" \
-    -theme-str "window { width: 320px; height: 0; } listview { lines: $2; fixed-height: false; scrollbar: false; }"
+    -theme-str "inputbar { enabled: false; } window { width: 320px; height: 0; } listview { lines: $2; fixed-height: false; scrollbar: false; }"
 }
 
 choice=$(printf '%b\n' \
