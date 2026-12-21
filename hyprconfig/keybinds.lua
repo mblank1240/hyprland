@@ -35,6 +35,7 @@ bind("Q",     exec(vars.terminal),    "Terminal")
 bind("E",     exec(vars.fileManager), "File manager")
 bind("SPACE", exec(vars.menu),        "App launcher")
 bind("O",     exec("hyprlock"),       "Lock screen")
+bind("P",     exec("~/.config/waybar/scripts/power-menu.sh"), "Power menu")
 bind("N",     exec("swaync-client -t -sw"), "Notification center")
 bind("SHIFT + C", exec("hyprpicker -a"),    "Color picker (copies hex)")
 bind("SHIFT + V",
@@ -46,7 +47,7 @@ bind("SHIFT + V",
 -------------------------------------------------------------------------------
 bind("C", hl.dsp.window.close(),                     "Close window")
 bind("V", hl.dsp.window.float({ action = "toggle" }), "Toggle floating")
-bind("P", hl.dsp.window.pseudo(),                    "Pseudotile (dwindle)")
+bind("SHIFT + P", hl.dsp.window.pseudo(),             "Pseudotile (dwindle)")
 bind("F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), "Fullscreen")
 bind("SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized" }), "Maximize (keep bar & gaps)")
 
